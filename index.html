@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classroom Slide Rule</title>
+  <meta name="description" content="An interactive classroom slide rule for multiplying with logarithmic C and D scales.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Interactive math tool</p>
+        <h1>Classroom Slide Rule</h1>
+        <p class="lede">Multiply by lining up logarithmic scales. The app separates the slide-rule reading from the decimal-place decision, which is where students usually get tripped up.</p>
+      </div>
+      <div class="answer-card" aria-live="polite">
+        <span class="label">Current setup</span>
+        <strong id="setupReadout">C 1 over D 1</strong>
+        <span id="resultReadout">Move the slide or enter a multiplication.</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Slide rule workspace">
+      <div class="toolbar">
+        <form id="multiplyForm" class="multiply-form">
+          <label>
+            First factor
+            <input id="factorA" type="number" value="37" min="0.001" step="any" inputmode="decimal">
+          </label>
+          <span class="times">x</span>
+          <label>
+            Second factor
+            <input id="factorB" type="number" value="59" min="0.001" step="any" inputmode="decimal">
+          </label>
+          <button type="submit" class="primary">Set up multiply</button>
+        </form>
+        <div class="button-row" aria-label="Examples">
+          <button type="button" data-example="37,59">37 x 59</button>
+          <button type="button" data-example="2,3">2 x 3</button>
+          <button type="button" data-example="8,7">8 x 7</button>
+          <button type="button" data-example="0.42,18">0.42 x 18</button>
+          <button type="button" id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="rule-wrap">
+        <div class="rule-help">
+          <span><b>Drag the ivory slide</b> to move the C scale.</span>
+          <span><b>Drag the red cursor</b> to read a value.</span>
+          <span><b>Use the right index</b> when a product runs off the right end.</span>
+        </div>
+        <svg id="slideRule" viewBox="0 0 1100 360" role="img" aria-labelledby="svgTitle svgDesc">
+          <title id="svgTitle">Interactive slide rule</title>
+          <desc id="svgDesc">A slide rule with fixed D scale, movable C scale, and draggable red cursor.</desc>
+          <defs>
+            <linearGradient id="body" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#f0ead7"></stop>
+              <stop offset="1" stop-color="#d9ceb1"></stop>
+            </linearGradient>
+            <linearGradient id="slide" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#fffaf0"></stop>
+              <stop offset="1" stop-color="#efe5cc"></stop>
+            </linearGradient>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#000" flood-opacity=".18"></feDropShadow>
+            </filter>
+            <clipPath id="scaleClip">
+              <rect x="64" y="36" width="972" height="292" rx="8"></rect>
+            </clipPath>
+          </defs>
+          <rect x="44" y="28" width="1012" height="304" rx="14" fill="url(#body)" stroke="#a49472" stroke-width="2"></rect>
+          <rect id="slideHit" x="52" y="122" width="996" height="116" rx="8" fill="url(#slide)" stroke="#a49472" stroke-width="2" filter="url(#shadow)"></rect>
+          <g clip-path="url(#scaleClip)">
+            <g id="aScale"></g>
+            <g id="cScale"></g>
+            <g id="dScale"></g>
+          </g>
+          <g id="cursor" class="cursor" tabindex="0" role="slider" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+            <rect x="-26" y="22" width="52" height="316" rx="7" fill="rgba(159,181,190,.2)" stroke="#66727a" stroke-width="1.4"></rect>
+            <rect x="-20" y="31" width="40" height="298" rx="5" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.7)"></rect>
+            <line x1="0" x2="0" y1="24" y2="336" stroke="#c92323" stroke-width="2"></line>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panels">
+      <article class="panel">
+        <h2>Guided Steps</h2>
+        <ol id="steps">
+          <li>Enter two positive factors.</li>
+          <li>Click <b>Set up multiply</b>.</li>
+          <li>Read the fixed D scale under the red cursor.</li>
+        </ol>
+      </article>
+      <article class="panel">
+        <h2>Decimal Check</h2>
+        <div id="decimalHelp" class="decimal-help">
+          The slide rule gives significant digits. Estimate the size of the answer to place the decimal point.
+        </div>
+      </article>
+      <article class="panel compact">
+        <h2>Controls</h2>
+        <p><kbd>Left</kbd>/<kbd>Right</kbd> move the cursor. <kbd>A</kbd>/<kbd>D</kbd> move the slide. On touch screens, drag the middle strip or red cursor.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
